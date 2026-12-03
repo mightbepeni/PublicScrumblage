@@ -134,7 +134,7 @@ func set_adaptive_layer(index: int, fade_time: float = 1.0):
 		var from_db := player_c.get_sync_stream_volume(i)
 		layer_tween.tween_method(
 			func(db: float): player_c.set_sync_stream_volume(i, db),
-			from_db, target_db, fade_time
+			from_db, target_db, fade_time/2 if i == index else fade_time 
 		)
 
 func play_all_layers(fade_time:float):
@@ -150,7 +150,7 @@ func play_all_layers(fade_time:float):
 		var from_db := player_c.get_sync_stream_volume(i)
 		if from_db != 0.0:
 			layer_tween.tween_method(
-				func(db: float): player_c.set_sync_stream_volume(i, db), from_db, 0.0, fade_time
+				func(db: float): player_c.set_sync_stream_volume(i, db), from_db, 0.0, fade_time/2
 			)
 		else:
 			layer_tween.tween_method(
